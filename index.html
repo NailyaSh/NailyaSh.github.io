@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Приглашение на свидание</title>
+  <style>
+    :root { --pink: #f7b6d2; --card: #fff7fb; --btn: #ff5c9a; --btn2: #ffffff; }
+    html, body { height: 100%; margin: 0; font-family: Arial, sans-serif; }
+    body { display:flex; align-items:center; justify-content:center; background: var(--pink); }
+    .wrap { text-align:center; }
+    .sticker { font-size: 84px; line-height: 1; margin-bottom: 14px; filter: drop-shadow(0 8px 20px rgba(0,0,0,.12)); }
+    .card { background: rgba(255,255,255,.55); backdrop-filter: blur(6px); padding: 28px 26px; border-radius: 28px; box-shadow: 0 18px 50px rgba(0,0,0,.10); }
+    .q { font-size: 30px; color: #7a1740; margin: 0 0 20px; }
+    .btns { display:flex; gap: 14px; justify-content:center; flex-wrap: wrap; }
+    .btn { border: 0; padding: 14px 28px; border-radius: 999px; font-size: 20px; cursor: pointer; transition: .2s ease; text-decoration:none; display:inline-block; }
+    .yes { background: var(--btn); color: white; box-shadow: 0 10px 22px rgba(255,92,154,.35); }
+    .yes:hover { transform: translateY(-2px) scale(1.03); }
+    .no { background: var(--btn2); color: #d33b73; box-shadow: 0 10px 22px rgba(0,0,0,.08); pointer-events: none; opacity: .72; position: relative; }
+    .note { margin-top: 12px; color: #7a1740; font-size: 14px; opacity: .8; }
+    .happy { font-size: 96px; }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+  <script>
+    const app = document.getElementById('app');
+    const params = new URLSearchParams(location.search);
+    const page = params.get('page');
+    if (page === 'yay') {
+      app.innerHTML = `<div class="wrap"><div class="happy">🥳</div><div class="card"><p class="q">Ура!</p></div></div>`;
+    } else {
+      app.innerHTML = `
+        <div class="wrap">
+          <div class="sticker">💌</div>
+          <div class="card">
+            <p class="q">пойдем гулять на выходных?</p>
+            <div class="btns">
+              <a class="btn yes" href="?page=yay">да</a>
+              <span class="btn no" aria-disabled="true">нет</span>
+            </div>
+          </div>
+        </div>`;
+    }
+  </script>
+</body>
+</html>
